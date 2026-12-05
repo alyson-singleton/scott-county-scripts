@@ -4,7 +4,14 @@ This manuscript is an investigation on how the structural characteristics of inj
 
 # Usage
 
-This repo is meant for version control and as a showcase of my analysis experience in a research setting. These scripts are project specific are not currently designed for outside use. 
+This repo holds the files needed to reproduce the published analysis, based on the final set of 2,000 TITAN runs from which the 1,000 published runs were selected. See [00_README.txt](00_README.txt) for a description of every file and how the published runs were selected.
+
+- `01_model_config/`: TITAN parameter file and run IDs
+- `02_analysis_dataset/`: one row per run for all 2,000 runs, with flags for the published 1,000
+- `03_raw_model_outputs/`: raw TITAN outputs, degree distributions and t = 0 edgelists
+- `04_analysis_scripts/`: Python and R analysis scripts, numbered in run order
+- `05_observed_network_summary/`: observed Scott County network measures (Table 2)
+- `scratch/`: earlier versions of the analysis scripts, kept for reference
 
 # Authors and acknowledgement
 
