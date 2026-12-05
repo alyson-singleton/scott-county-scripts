@@ -3,8 +3,7 @@ Singleton AL, et al. "Network structure and rapid HIV transmission among people 
 inject drugs: A simulation-based analysis." Epidemics 2021;34:100426.
 
 These are the files for the final (revised) set of 2,000 TITAN runs, from which the
-1,000 published runs were selected. Shared for course use only; please do not
-redistribute without permission.
+1,000 published runs were selected.
 
 ------------------------------------------------------------------------------------
 01_model_config/
