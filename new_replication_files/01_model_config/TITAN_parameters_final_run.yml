@@ -1,0 +1,871 @@
+msmw:
+  hiv:
+    prob: 0.01
+  prob: 0.06
+agent_zero:
+  interaction_type: injection
+  num_partners: 8
+  start_time: 0
+  fallback: false
+prep:
+  type:
+  - Oral
+  target: 0.0
+  start_time: 0
+  efficacy:
+    adherent: 0.96
+    non_adherant: 0.76
+  target_model:
+  - Allcomers
+  half_life: 40.0
+  peak_load: 4.91
+  lai:
+    prob: 0
+  pca:
+    start_time: 0
+    awareness:
+      init: 0
+      prob: 0.055
+    prep:
+      prob: 0.1275
+    choice: bridge
+    opinion:
+      threshold: 3
+      transmission: 0.005
+    knowledge:
+      transmission: 0.01
+    attitude:
+      0:
+        prob: 0.167
+      1:
+        prob: 0.082
+      2:
+        prob: 0.184
+      3:
+        prob: 0.139
+      4:
+        prob: 0.429
+  random_trial:
+    intervention:
+      prob: 0.5
+calibration:
+  injection:
+    act: 0.21
+  sex:
+    act: 1.0
+    partner: 1.0
+  acquisition: 1.0
+  test_frequency: 1.0
+  mortality: 1.0
+  incarceration: 1.0
+  partnership:
+    buffer: 1.0
+    break_point: 3
+  haart:
+    transmission: 1.0
+    coverage: 1.0
+  network:
+    trim:
+      prob: 0.1
+hiv:
+  dx:
+    risk_reduction:
+      sex: 0.7
+      injection: 0
+  acute:
+    infectivity: 4.3
+    duration: 2
+  aids:
+    prob: 0.0029
+  max_init_time: 42
+  haart_cap: true
+  start_time: 0
+  init: -999
+timeline_scaling:
+  timeline:
+    ts_default:
+      parameter: ts_default
+      start_time: 1
+      stop_time: 2
+      scalar: 1.0
+location:
+  scaling:
+    world:
+      ls_default:
+        scalar: 1.0
+        field: scalar
+        override: not a value
+  edges:
+    edge_default:
+      location_1: world
+      location_2: world
+      distance: 0.0
+outputs:
+  print_frequency: 90
+  network:
+    draw_figures: false
+    edge_list: true
+    calc_network_stats: true
+    calc_component_stats: false
+  reports:
+  - basicReport
+  classes:
+  - races
+  - sex_types
+  - drug_types
+classes:
+  races:
+    white:
+      hispanic: false
+  sex_types:
+    HM:
+      gender: M
+      cis_trans: cis
+      sleeps_with:
+      - HF
+    HF:
+      gender: F
+      cis_trans: cis
+      sleeps_with:
+      - HM
+  bond_types:
+    Sex:
+      acts_allowed:
+      - sex
+    SexInj:
+      acts_allowed:
+      - sex
+      - injection
+    Inj:
+      acts_allowed:
+      - injection
+  drug_types:
+  - Inj
+  - None
+  populations:
+  - PWID
+  - HM
+  - HF
+  distributions:
+  - poisson
+  - gamma
+  - uniform
+  - beta
+  - pert
+  - set_value
+  - randint
+  locations:
+    world:
+      ppl: 1.0
+model:
+  processes: 1
+  seed:
+    run: 0
+    ppl: 0
+  num_reps: 1
+  num_pop: 440
+  time:
+    num_steps: 60
+    steps_per_year: 12
+    burn_steps: 1
+  network:
+    enable: true
+    type: scale_free
+    component_size:
+      max: 100
+high_risk:
+  partner_scale: 300
+  prob: 0.3
+  sex_based:
+    HM:
+      duration: 6
+    HF:
+      duration: 6
+  partnership_types:
+  - Sex
+vaccine:
+  type: RV144
+  booster: true
+  start_time: 1
+  on_init: false
+partnership:
+  sex:
+    frequency:
+      type: distribution
+      bins:
+        1:
+          prob: 0.585
+          min: 1
+          max: 6
+        2:
+          prob: 0.701
+          min: 7
+          max: 12
+        3:
+          prob: 0.822
+          min: 13
+          max: 24
+        4:
+          prob: 0.882
+          min: 25
+          max: 36
+        5:
+          prob: 1.0
+          min: 37
+          max: 48
+      distribution:
+        dist_type: poisson
+        vars:
+          1:
+            value: 13.0
+            value_type: float
+    haart_scaling:
+      HM:
+        0:
+          prob: 0.17
+        1:
+          prob: 0.94
+        2: &id001
+          prob: 0.8
+        3: &id002
+          prob: 0.4
+        4: &id003
+          prob: 0.2
+        5: &id004
+          prob: 0.0
+      HF:
+        0:
+          prob: 0.17
+        1:
+          prob: 0.94
+        2: *id001
+        3: *id002
+        4: *id003
+        5: *id004
+    acquisition:
+      HM:
+        versatile: 0.00745
+        insertive: 0.0004
+        receptive: 0.0138
+      HF:
+        versatile: 0.00745
+        insertive: 0.0011
+        receptive: 0.0011
+  injection:
+    frequency:
+      distribution: poisson
+      vars:
+        1:
+          value: 0
+          value_type: int
+    transmission:
+      base: 0.006
+      haart_scaling:
+        0:
+          scale: 1
+        1:
+          scale: 1
+        2:
+          scale: 0.8
+        3:
+          scale: 0.4
+        4:
+          scale: 0.2
+        5:
+          scale: 0.03
+  pca:
+    frequency:
+      Sex:
+        1: &id005
+          prob: 1.0
+          min: 0.0
+          max: 0.0
+      SexInj:
+        1: *id005
+      Inj:
+        1: *id005
+  ongoing_duration: 1
+  duration:
+    Sex:
+      type: distribution
+      distribution:
+        dist_type: set_value
+        vars:
+          1:
+            value: 12100.0
+            value_type: int
+        mean: 12100.0
+      bins: &id006
+        1:
+          prob: 0.585
+          min: 1
+          max: 6
+        2:
+          prob: 0.701
+          min: 7
+          max: 12
+        3:
+          prob: 0.822
+          min: 13
+          max: 24
+        4:
+          prob: 0.882
+          min: 25
+          max: 36
+        5:
+          prob: 1.0
+          min: 37
+          max: 48
+    SexInj:
+      type: distribution
+      distribution:
+        dist_type: set_value
+        vars:
+          1:
+            value: 121.0
+            value_type: int
+        mean: 121.0
+      bins: *id006
+    Inj:
+      type: distribution
+      distribution:
+        dist_type: gamma
+        vars:
+          1:
+            value: 5.37
+            value_type: float
+          2:
+            value: 23.28
+            value_type: float
+        mean: 125.0
+      bins: *id006
+  network:
+    same_component:
+      prob: 0
+incar:
+  hiv:
+    dx: 0.69
+    multiplier: 5.0
+  haart:
+    prob: 0.51
+    adherence: 0.21
+    discontinue: 0.12
+assort_mix:
+  nsex_pwid:
+    attribute: drug_type
+    agent_value: Inj
+    partner_values:
+      None: 1.0
+partner_tracing:
+  hiv:
+    dx: 0.947
+  prob: 0.08
+  bond_type:
+  - Sex
+  - Inj
+  - SexInj
+  start_time: 2
+  stop_time: 60
+  trace_duration: 1
+  diagnoses: 11
+features:
+  incar: false
+  prep: false
+  high_risk: false
+  haart: true
+  die_and_replace: false
+  static_network: true
+  agent_zero: true
+  assort_mix: true
+  vaccine: false
+  partner_tracing: true
+  msmw: false
+  pca: false
+  syringe_services: false
+  timeline_scaling: true
+syringe_services:
+  timeline:
+    ssp_default:
+      start_time: 1
+      stop_time: 2
+      num_slots_start: 0
+      num_slots_stop: 0
+      risk: 0.02
+demographics:
+  white:
+    ppl: 1.0
+    sex_role:
+      init:
+        versatile: 1.0
+        insertive: 0.0
+        receptive: 0.0
+    hiv:
+      init: 0.0
+      dx:
+        init: 0.0
+        prob: 0.0
+      transmission: 1.0
+    aids:
+      init: 0.0
+    haart:
+      init: 0.0
+      prob: 0.0
+      adherence: 0.0
+      discontinue: 0.0
+    incar:
+      init: 0.0
+      prob: 0.0
+      duration:
+        prob: &id008
+          1:
+            prob: 0.4
+            min: 1
+            max: 2
+          2:
+            prob: 0.475
+            min: 1
+            max: 13
+          3:
+            prob: 0.065
+            min: 13
+            max: 26
+          4:
+            prob: 0.045
+            min: 26
+            max: 78
+          5:
+            prob: 0.01
+            min: 78
+            max: 130
+          6:
+            prob: 0.01
+            min: 130
+            max: 260
+        init: &id009
+          1:
+            prob: 0.14
+            min: 1
+            max: 13
+          2:
+            prob: 0.09
+            min: 13
+            max: 26
+          3:
+            prob: 0.2
+            min: 26
+            max: 78
+          4:
+            prob: 0.11
+            min: 78
+            max: 130
+          5:
+            prob: 0.16
+            min: 130
+            max: 260
+          6:
+            prob: 0.3
+            min: 260
+            max: 520
+    num_partners:
+      Sex:
+        dist_type: poisson
+        vars: &id007
+          1: &id011
+            prob: 0.0
+            min: 0
+            max: 0
+      SexInj:
+        dist_type: poisson
+        vars: *id007
+      Inj:
+        dist_type: poisson
+        vars: *id007
+    drug_type:
+      Inj:
+        init: 0.0
+      None:
+        init: 0.0
+    injection:
+      num_acts: 0.0
+      unsafe_prob: 0.0
+    safe_sex: 0.0
+    prep:
+      discontinue: 0.0
+      adherence: 0.0
+      coverage: 0.0
+    high_risk:
+      init: 0.0
+    vaccine:
+      init: 0.0
+      prob: 0.0
+      booster:
+        interval: 0
+        prob: 0.0
+    age:
+      1:
+        prob: 0.085
+        min: 15
+        max: 24
+      2:
+        prob: 0.291
+        min: 25
+        max: 34
+      3:
+        prob: 0.511
+        min: 35
+        max: 44
+      4:
+        prob: 0.96
+        min: 45
+        max: 54
+      5: &id010
+        prob: 1.0
+        min: 55
+        max: 80
+    death_rate:
+      base: 8.6
+      hiv: 17.2
+      aids: 34.4
+      haart_adherent: 1.0
+    PWID:
+      ppl: 0.017
+      sex_role:
+        init:
+          versatile: 1.0
+          insertive: 0.0
+          receptive: 0.0
+      hiv:
+        init: 0.0
+        dx:
+          init: 0.0
+          prob: 0.0202
+        transmission: 1.0
+      aids:
+        init: 0.0
+      haart:
+        init: 0.0
+        prob: 0.7
+        adherence: 0.4
+        discontinue: 0.0
+      incar:
+        init: 0.0
+        prob: 0.0
+        duration:
+          prob: *id008
+          init: *id009
+      num_partners:
+        Sex:
+          dist_type: poisson
+          vars:
+            1:
+              prob: 0.161
+              min: 1
+              max: 2
+            0:
+              prob: 0.778
+              min: 0
+              max: 1
+            2:
+              prob: 0.05
+              min: 2
+              max: 3
+            3:
+              prob: 0.0011
+              min: 3
+              max: 5
+        SexInj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 0.43
+              min: 1
+              max: 2
+            0:
+              prob: 0.36
+              min: 0
+              max: 1
+            2:
+              prob: 0.13
+              min: 2
+              max: 3
+            3:
+              min: 3
+              max: 4
+              prob: 0.04
+            4:
+              min: 4
+              max: 5
+              prob: 0.03
+            5:
+              min: 5
+              max: 9
+              prob: 0.014
+        Inj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 0.331
+              min: 1
+              max: 2
+            0:
+              min: 0
+              max: 1
+              prob: 0.097
+            2:
+              prob: 0.172
+              min: 2
+              max: 3
+            3:
+              min: 3
+              max: 5
+              prob: 0.147
+            4:
+              min: 5
+              max: 8
+              prob: 0.108
+            5:
+              min: 8
+              max: 10
+              prob: 0.042
+            6:
+              min: 10
+              max: 16
+              prob: 0.061
+            7:
+              min: 16
+              max: 26
+              prob: 0.025
+            8:
+              min: 26
+              max: 55
+              prob: 0.017
+      drug_type:
+        Inj:
+          init: 0.0
+        None:
+          init: 0.0
+      injection:
+        num_acts: 50.0
+        unsafe_prob: 0.321
+      safe_sex: 0.1
+      prep:
+        discontinue: 0.0
+        adherence: 0.0
+        coverage: 0.0
+      high_risk:
+        init: 0.0
+      vaccine:
+        init: 0.0
+        prob: 0.0
+        booster:
+          interval: 0
+          prob: 0.0
+      age:
+        1:
+          prob: 0.221
+          min: 18
+          max: 29
+        2:
+          prob: 0.213
+          min: 30
+          max: 39
+        3:
+          prob: 0.234
+          min: 40
+          max: 49
+        4:
+          prob: 0.332
+          min: 50
+          max: 64
+        5: *id010
+      death_rate:
+        base: 16.6
+        hiv: 1.5
+        aids: 10.4
+        haart_adherent: 1.0
+    HM:
+      ppl: 0.577
+      sex_role:
+        init:
+          versatile: 1.0
+          insertive: 1.0
+          receptive: 0.0
+      hiv:
+        init: 0.0
+        dx:
+          init: 0.0
+          prob: 0.0202
+        transmission: 1.0
+      aids:
+        init: 0.0
+      haart:
+        init: 0.0
+        prob: 0.7
+        adherence: 0.4
+        discontinue: 0.0
+      incar:
+        init: 0.0
+        prob: 0.0
+        duration:
+          prob: *id008
+          init: *id009
+      num_partners:
+        Sex:
+          dist_type: poisson
+          vars:
+            1: *id011
+            0:
+              prob: 1.0
+              min: 1
+              max: 2
+        SexInj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 1.0
+              min: 0
+              max: 0
+        Inj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 1.0
+              min: 0
+              max: 0
+      drug_type:
+        Inj:
+          init: 0.847
+        None:
+          init: 0.153
+      injection:
+        num_acts: 75.0
+        unsafe_prob: 0.17
+      safe_sex: 0.1
+      prep:
+        discontinue: 0.0
+        adherence: 0.0
+        coverage: 0.0
+      high_risk:
+        init: 0.0
+      vaccine:
+        init: 0.0
+        prob: 0.0
+        booster:
+          interval: 0
+          prob: 0.0
+      age:
+        1:
+          prob: 0.221
+          min: 18
+          max: 29
+        2:
+          prob: 0.213
+          min: 30
+          max: 39
+        3:
+          prob: 0.234
+          min: 40
+          max: 49
+        4:
+          prob: 0.332
+          min: 50
+          max: 64
+        5: *id010
+      death_rate:
+        base: 5.69
+        hiv: 3.1
+        aids: 10.4
+        haart_adherent: 1.0
+    HF:
+      ppl: 0.423
+      sex_role:
+        init:
+          versatile: 1.0
+          insertive: 0.0
+          receptive: 1.0
+      hiv:
+        init: 0.0
+        dx:
+          init: 0.0
+          prob: 0.02
+        transmission: 1.0
+      aids:
+        init: 0.0
+      haart:
+        init: 0.0
+        prob: 0.7
+        adherence: 0.4
+        discontinue: 0.0
+      incar:
+        init: 0.0
+        prob: 0.0
+        duration:
+          prob: *id008
+          init: *id009
+      num_partners:
+        Sex:
+          dist_type: poisson
+          vars:
+            1: *id011
+            0:
+              prob: 1.0
+              min: 1
+              max: 2
+        SexInj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 1.0
+              min: 0
+              max: 0
+        Inj:
+          dist_type: set_value
+          vars:
+            1:
+              prob: 1.0
+              min: 0
+              max: 0
+      drug_type:
+        Inj:
+          init: 0.847
+        None:
+          init: 0.153
+      injection:
+        num_acts: 5.0
+        unsafe_prob: 0.321
+      safe_sex: 0.2
+      prep:
+        discontinue: 0.0
+        adherence: 0.0
+        coverage: 0.0
+      high_risk:
+        init: 0.0
+      vaccine:
+        init: 0.0
+        prob: 0.0
+        booster:
+          interval: 0
+          prob: 0.0
+      age:
+        1:
+          prob: 0.221
+          min: 18
+          max: 29
+        2:
+          prob: 0.213
+          min: 30
+          max: 39
+        3:
+          prob: 0.234
+          min: 40
+          max: 49
+        4:
+          prob: 0.332
+          min: 50
+          max: 64
+        5: *id010
+      death_rate:
+        base: 5.69
+        hiv: 3.1
+        aids: 10.4
+        haart_adherent: 1.0
